@@ -1,0 +1,254 @@
+## General Configuration
+
+In your DynaShop `config.yml`:
+
+```yaml
+cache:
+  mode: "full" # "full" (performance) or "realtime" (fresh data)
+  durations:
+    price: 30
+    display: 10
+    recipe: 300
+    stock: 20
+    calculated: 60
+
+gui-refresh:
+  default-items: 1000   # ms between each normal inventory refresh
+  critical-items: 300   # ms for critical items (e.g. very low stock)
+```
+
+---
+
+## Item Configuration by Mode
+
+### 1. DYNAMIC Mode
+
+```yaml
+items:
+  diamond:
+    typeDynaShop: DYNAMIC
+    buyPrice: 1000
+    buyDynamic:
+      min: 800
+      max: 1200
+      growth: 1.01
+      decay: 0.99
+    sellPrice: 900
+    sellDynamic:
+      min: 700
+      max: 1100
+      growth: 1.01
+      decay: 0.99
+```
+
+### 2. STOCK Mode
+
+```yaml
+items:
+  iron:
+    typeDynaShop: STOCK
+    buyPrice: 100
+    sellPrice: 80
+    stock:
+      base: 1000
+      min: 0
+      max: 10000
+      buyModifier: 1.0
+      sellModifier: 1.0
+```
+
+### 3. STATIC_STOCK Mode
+
+```yaml
+items:
+  gold:
+    typeDynaShop: STATIC_STOCK
+    buyPrice: 200
+    sellPrice: 150
+    stock:
+      base: 500
+      min: 0
+      max: 5000
+```
+
+### 4. RECIPE Mode
+
+```yaml
+items:
+  diamond_block:
+    typeDynaShop: RECIPE
+    recipe:
+      type: SHAPED
+      pattern:
+        - "XXX"
+        - "XXX"
+        - "XXX"
+      ingredients:
+        X: diamond
+    buyPrice: 0 # Optional, will be calculated
+    sellPrice: 0 # Optional, will be calculated
+
+  custom_mix:
+    typeDynaShop: RECIPE
+    recipe:
+      type: SHAPELESS
+      ingredients:
+        A: minerais:emerald # reference to another item in a shop
+        B: IRON_INGOT
+        C: minerais:diamond
+    buyPrice: 0
+    sellPrice: 0
+
+  iron_ingot_from_ore:
+    typeDynaShop: RECIPE
+    recipe:
+      type: FURNACE
+      input: minerais:iron_ore # reference to another item in a shop
+    buyPrice: 0
+    sellPrice: 0
+```
+
+- **type:** `SHAPED`, `SHAPELESS` ou `FURNACE`
+- **ingredients:**  
+  - For each symbol, you can use either a material name (e.g., `DIAMOND`) or a reference `shopID:itemID` (e.g., `minerais:iron_ore`).
+  - For `FURNACE`, use `input:` instead of `ingredients:`.
+
+**Note:**  
+The syntax `shopID:itemID` allows you to use any item from another shop as an ingredient, making the system very flexible.
+
+### 5. LINK Mode
+
+```yaml
+items:
+  deepslate_coal:
+    typeDynaShop: LINK
+    link: ores:1 # target shopID:itemID
+    buyPrice: -1 # Optional, will be ignored
+    sellPrice: 25
+```
+
+### Advanced: Different type for buy and sell
+
+You can define a different DynaShop type for buying and selling the same item using `buyType` and `sellType`:
+
+```yaml
+items:
+  gold_block:
+    typeDynaShop: DYNAMIC         # General type (fallback) or set NONE
+    dynaShop:
+      buyType: RECIPE              # Use RECIPE mode for buying
+      sellType: DYNAMIC           # Use DYNAMIC mode for selling
+    buyPrice: 500
+    sellPrice: 300
+    recipe:
+      type: SHAPED
+      pattern:
+        - "XXX"
+        - "XXX"
+        - "XXX"
+      ingredients:
+        X: ores:gold_ingot
+    buyDynamic:
+      min: 400
+      max: 600
+    sellDynamic:
+      min: 250
+      max: 350
+```
+
+- `dynaShop.buyType`: Type used for buying (e.g. `DYNAMIC`, `RECIPE`, `LINK`)
+- `dynaShop.sellType`: Type used for selling
+
+If not set, the plugin uses the general `typeDynaShop` for both buy and sell.
+
+**This allows you to, for example, have a fixed price for selling but a dynamic price for buying, or use stock only for one direction.**
+
+---
+
+### Advanced: minLink and maxLink
+
+You can link the minimum or maximum price of an item to another item (even from another shop) using `minLink` and `maxLink`:
+
+```yaml
+items:
+  diamond:
+    typeDynaShop: DYNAMIC
+    buyPrice: 1000
+    buyDynamic:
+      min: 800
+      max: 1200
+      minLink: minerais:1      # Link min price to item 1 in shop 'minerais'
+      maxLink: shop2:diamond   # Link max price to 'diamond' in shop2
+      growth: 1.01
+      decay: 0.99
+    sellPrice: 900
+    sellDynamic:
+      min: 700
+      max: 1100
+```
+
+- `minLink`: The minimum price will always be at least the min price of the linked item.
+- `maxLink`: The maximum price will never exceed the max price of the linked item.
+- You can use `shopID:itemID` syntax to reference any item in any shop.
+
+**Tip:**  
+This is useful to synchronize price floors/ceilings between related items (for example, ores and ingots).
+
+---
+
+### Enchantment Price Modifier
+
+You can enable a price multiplier for enchanted items.  
+If enabled, the price of an item will be multiplied according to its enchantments and the multipliers defined in your config.
+
+#### How to enable
+
+Add this in your item config (per item):
+
+```yaml
+items:
+  diamond_sword:
+    typeDynaShop: DYNAMIC
+    buyPrice: 1000
+    dynaShop:
+      enchantment: true   # Enable enchantment price modifier for this item
+```
+
+#### How it works
+
+- If `enchantment: true` is set, the plugin will check the item's enchantments.
+- The price will be multiplied by the value defined for each enchantment and level in your config (see below).
+- If not set, the price is not affected by enchantments.
+
+#### Example: Define multipliers
+
+In your config (usually `plugins/ShopGUIPlus/config.yml`):
+
+```yaml
+enchant_multipliers:
+  SHARPNESS:
+    1: 1.2
+    2: 1.4
+    3: 1.7
+    4: 2.0
+    5: 2.5
+  LOOTING:
+    1: 1.1
+    2: 1.3
+    3: 1.6
+```
+
+- The price will be multiplied by all applicable multipliers (one per enchantment/level).
+- If a multiplier is not set for a level, it defaults to `1.0` (no change).
+
+#### Result
+
+If a player tries to buy or sell an enchanted item, the price will be higher according to the multipliers you set.
+
+---
+
+**Tip:**  
+You can combine this with all DynaShop modes and placeholders.  
+If you want to disable the enchantment modifier for a specific item, set `enchantment: false` in its config.
+
+---
