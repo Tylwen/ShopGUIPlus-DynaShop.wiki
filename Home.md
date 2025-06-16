@@ -17,8 +17,9 @@ Welcome to the official documentation for ShopGUI+ DynaShop addon!
 - [Limits & Cooldowns](5.-Limits-&-Cooldowns)
 - [Taxation System](6.-Taxation-System)
 - [Inflation System](7.-Inflation-System)
-- [Reload & Best Practices](8.-Reload-&-Best-Practices)
-- [Example ShopGUIPlus Config](9.-Example-ShopGUIPlus-Config)
+- [Web Interface](8.-Web-Interface)
+- [Reload & Best Practices](9.-Reload-&-Best-Practices)
+- [Example ShopGUIPlus Config](Example-ShopGUIPlus-Config)
 - [FAQ](FAQ)
 
 ---
