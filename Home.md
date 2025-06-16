@@ -5,17 +5,22 @@ Welcome to the official documentation for ShopGUI+ DynaShop addon!
 ## Table of Contents
 
 - Main Features
-- DynaShop Modes
-- General Configuration
-- Item Configuration by Mode
-- Cache & Performance Management
-- ShopGUIPlus GUI & DynaShop Placeholders Setup
-- Limits & Cooldowns
-- Taxation System
-- Inflation System
-- Reload & Best Practices
-- Example ShopGUIPlus Config
-- [FAQ](8.-FAQ)
+- [DynaShop Modes](1.-General-Configuration#dynashop-modes)
+- [General Configuration](1.-General-Configuration)
+- [Item Configuration by Mode](1.-General-Configuration#item-configuration-by-mode)
+  - [DYNAMIC Mode](1.-General-Configuration#1-dynamic-mode)
+  - [STOCK Mode](1.-General-Configuration#2-stock-mode)
+  - [STATIC_STOCK Mode](1.-General-Configuration#3-static_stock-mode)
+  - [RECIPE Mode](1.-General-Configuration#4-recipe-mode)
+  - [LINK Mode](1.-General-Configuration#5-link-mode)
+- [Cache & Performance Management](2.-Cache-&-Performance-Management)
+- [ShopGUIPlus GUI & DynaShop Placeholders Setup](3.-ShopGUIPlus-GUI-&-DynaShop-Placeholders-Setup)
+- [Limits & Cooldowns](4.-Limits-&-Cooldowns)
+- [Taxation System](5.-Taxation-System)
+- [Inflation System](6.-Inflation-System)
+- [Reload & Best Practices](7.-Reload-&-Best-Practices)
+- [Example ShopGUIPlus Config](8.-Example-ShopGUIPlus-Config)
+- [FAQ](9.-FAQ)
 
 ---
 
