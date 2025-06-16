@@ -43,3 +43,4 @@ Welcome to the official documentation for ShopGUI+ DynaShop addon!
 
 - [GitHub Repository](https://github.com/Tylwen/ShopGUIPlus-DynaShop)
 - [Issues & Support](https://github.com/Tylwen/ShopGUIPlus-DynaShop/issues)
+- [Discord](https://discord.com/invite/XmgH6Q98wj)
