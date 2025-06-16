@@ -19,7 +19,7 @@ Welcome to the official documentation for ShopGUI+ DynaShop addon!
 - [Inflation System](7.-Inflation-System)
 - [Reload & Best Practices](8.-Reload-&-Best-Practices)
 - [Example ShopGUIPlus Config](9.-Example-ShopGUIPlus-Config)
-- [FAQ](10.-FAQ)
+- [FAQ](FAQ)
 
 ---
 
