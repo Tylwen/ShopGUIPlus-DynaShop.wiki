@@ -1,0 +1,369 @@
+# 1. Lore format for items (shop, buy, sell, sell all)
+
+Replace the default `%buy%` and `%sell%` with DynaShop placeholders for dynamic prices and stock in file `plugins/ShopGUIPlus/config.yml`:
+
+```yaml
+shopItemLoreFormat:
+  # Lore for items in the main shop GUI
+  item:
+    - ""
+    - "&7&l» &fBuy price: &c%dynashop_current_buy%"
+    - "&7&l» &fSell price: &a%dynashop_current_sell%"
+    - "&7&l» &fStock: &a%dynashop_current_colored_stock_ratio%"
+    - ""
+    - "&f➢ Right-click to &asell"
+    - "&f➤ Middle-click to &bsell all"
+    - "&f➣ Left-click to &cbuy"
+    - ""
+  # Lore for items in the buy GUI (amount selection)
+  itemBuyGUI:
+    - ""
+    - "&7&l» &fBuy price: &c%dynashop_current_buy%"
+    - "&7&l» &fStock: &a%dynashop_current_colored_stock_ratio%"
+    - ""
+  # Lore for items in the sell GUI (amount selection)
+  itemSellGUI:
+    - ""
+    - "&7&l» &fSell price: &a%dynashop_current_sell%"
+    - "&7&l» &fStock: &a%dynashop_current_colored_stock_ratio%"
+    - ""
+  # Lore for the sell all button in the sell GUI
+  itemSellGUISellAll:
+    - ""
+    - "&7&l» &fSell all for: &a%dynashop_current_sell%"
+    - "&7&l» &fStock: &a%dynashop_current_colored_stock_ratio%"
+    - ""
+    - "&f➤ Click to &bsell all"
+    - ""
+```
+
+# 2. Placeholders you can use
+
+## Basic price and stock placeholders
+
+- `%dynashop_current_buyPrice%` : Raw buy price
+- `%dynashop_current_sellPrice%` : Raw sell price
+- `%dynashop_current_buyMinPrice%` / `%dynashop_current_buyMaxPrice%`
+- `%dynashop_current_sellMinPrice%` / `%dynashop_current_sellMaxPrice%`
+- `%dynashop_current_buy%` / `%dynashop_current_sell%` : Formatted price (with min/max if applicable)
+- `%dynashop_current_stock%` : Current stock
+- `%dynashop_current_maxstock%` : Max stock
+- `%dynashop_current_stock_ratio%` : Current/max stock
+- `%dynashop_current_colored_stock_ratio%` : Current/max stock with color
+
+## Transaction limit placeholders
+
+- `%dynashop_current_buy_limit%` : Remaining buy limit
+- `%dynashop_current_sell_limit%` : Remaining sell limit
+- `%dynashop_current_buy_reset_time%` : Time until buy limit reset
+- `%dynashop_current_sell_reset_time%` : Time until sell limit reset
+- `%dynashop_current_buy_limit_status%` : Complete status message for buy limit
+- `%dynashop_current_sell_limit_status%` : Complete status message for sell limit
+
+## **NEW**: Advanced dynamic placeholders
+
+- `%dynashop_current_type%` : Shows the DynaShop type (DYNAMIC, STOCK, RECIPE, etc.)
+- `%dynashop_current_trend%` : Shows price trend (↗ Rising, ↘ Falling, → Stable)
+- `%dynashop_current_trend_color%` : Shows colored trend indicator
+- `%dynashop_current_volatility%` : Shows price volatility level (Low, Medium, High)
+- `%dynashop_current_market_status%` : Shows market status (Active, Stagnant, Volatile)
+
+## **NEW**: Inflation and economic indicators
+
+- `%dynashop_current_inflation%` : Current inflation factor
+- `%dynashop_current_inflation_percent%` : Inflation as percentage
+- `%dynashop_current_economic_health%` : Overall economic health indicator
+
+## **NEW**: Recipe and crafting placeholders
+
+- `%dynashop_current_recipe_cost%` : Total cost of recipe ingredients
+- `%dynashop_current_recipe_profit%` : Potential profit from crafting
+- `%dynashop_current_recipe_efficiency%` : Recipe efficiency rating
+- `%dynashop_current_ingredients_available%` : Shows if all ingredients are available
+
+## **NEW**: Market analysis placeholders
+
+- `%dynashop_current_demand%` : Current demand level (Low/Medium/High)
+- `%dynashop_current_supply%` : Current supply level (Low/Medium/High)
+- `%dynashop_current_market_pressure%` : Buy/sell pressure indicator
+- `%dynashop_current_price_prediction%` : Short-term price prediction
+- `%dynashop_current_support_level%` : Price support level
+- `%dynashop_current_resistance_level%` : Price resistance level
+
+## **NEW**: Historical data placeholders
+
+- `%dynashop_current_24h_change%` : 24-hour price change percentage
+- `%dynashop_current_7d_change%` : 7-day price change percentage
+- `%dynashop_current_24h_volume%` : 24-hour trading volume
+- `%dynashop_current_avg_price_24h%` : 24-hour average price
+- `%dynashop_current_price_high_24h%` : 24-hour price high
+- `%dynashop_current_price_low_24h%` : 24-hour price low
+
+## **NEW**: Player-specific analytics
+
+- `%dynashop_player_profit_potential%` : Player's potential profit on this item
+- `%dynashop_player_recommended_action%` : Recommended action (Buy/Sell/Hold)
+- `%dynashop_player_risk_level%` : Investment risk level for this item
+
+**Tip:**  
+Lines with placeholders are automatically hidden if the value is "N/A" or "-1" (see `hideBuyPriceForUnbuyable` and `hideSellPriceForUnsellable` in your config).
+
+**Note:**  
+You can also use any PlaceholderAPI placeholders in your item lores, buttons, and GUIs.  
+If PlaceholderAPI is installed, all `%placeholder%` variables (from any supported plugin) will be replaced automatically in the lore, alongside DynaShop placeholders.
+
+For example:
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - "&7&l» &fBuy price: &c%dynashop_current_buy%"
+    - "&7&l» &fTrend: %dynashop_current_trend_color%"
+    - "&7&l» &fMarket: &e%dynashop_current_market_status%"
+    - "&7&l» &f24h Change: &b%dynashop_current_24h_change%"
+    - "&7&l» &fPlayer: &b%player_name%"
+    - "&7&l» &fBalance: &a%vault_eco_balance_formatted%"
+```
+
+This allows you to display player names, balances, stats, market analysis, and any other dynamic info supported by PlaceholderAPI, together with DynaShop dynamic prices and stock.
+
+---
+
+# 3. **NEW**: Advanced lore examples with market data
+
+## Professional trader setup
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - ""
+    - "&8▪ &7Type: &f%dynashop_current_type%"
+    - "&8▪ &7Trend: %dynashop_current_trend_color% &f%dynashop_current_volatility%"
+    - ""
+    - "&7&l» &fBuy: &c%dynashop_current_buy% %dynashop_current_trend%"
+    - "&7&l» &fSell: &a%dynashop_current_sell%"
+    - "&7&l» &fStock: &e%dynashop_current_colored_stock_ratio%"
+    - ""
+    - "&8▫ &724h: &b%dynashop_current_24h_change% &8| &7Vol: &f%dynashop_current_24h_volume%"
+    - "&8▫ &7High: &a%dynashop_current_price_high_24h% &8| &7Low: &c%dynashop_current_price_low_24h%"
+    - ""
+    - "&8▫ &7Inflation: &e%dynashop_current_inflation_percent%"
+    - "&8▫ &7Market: &f%dynashop_current_market_status%"
+    - ""
+    - "&f➢ Right-click to &asell"
+    - "&f➤ Middle-click to &bsell all"
+    - "&f➣ Left-click to &cbuy"
+    - ""
+```
+
+## Simplified with smart recommendations
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - ""
+    - "&7&l» &fPrice: &c%dynashop_current_buy% &8/ &a%dynashop_current_sell%"
+    - "&7&l» &fTrend: %dynashop_current_trend_color%"
+    - "&7&l» &fStock: &e%dynashop_current_colored_stock_ratio%"
+    - ""
+    - "&8💡 &7Recommendation: &f%dynashop_player_recommended_action%"
+    - "&8📈 &724h Change: &b%dynashop_current_24h_change%"
+    - ""
+    - "&f➣ Click to trade"
+    - ""
+```
+
+## Recipe-focused for crafters
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - ""
+    - "&7&l» &fCraft Cost: &c%dynashop_current_recipe_cost%"
+    - "&7&l» &fSell Price: &a%dynashop_current_sell%"
+    - "&7&l» &fProfit: &e%dynashop_current_recipe_profit%"
+    - "&7&l» &fEfficiency: &b%dynashop_current_recipe_efficiency%"
+    - ""
+    - "&8🔧 &7Ingredients: %dynashop_current_ingredients_available%"
+    - "&8📊 &7Market: &f%dynashop_current_market_status%"
+    - ""
+```
+
+---
+
+# 4. Buttons and GUI elements
+
+You can also use DynaShop placeholders in the lore of your custom buttons (for example, in bulk buy/sell GUIs):
+
+```yaml
+amountSelectionGUIBulkBuy:
+  buttons:
+    buy1:
+      item:
+        material: CHEST
+        quantity: 1
+        name: "&aBuy 1 stack"
+        lore:
+          - "&7Price: &c%dynashop_current_buy%"
+          - "&7Trend: %dynashop_current_trend_color%"
+          - "&7Market: &f%dynashop_current_market_status%"
+      value: 1
+      slot: 0
+    # ...repeat for buy2, buy3, etc.
+    cancel:
+      item:
+        material: RED_STAINED_GLASS
+        quantity: 1
+        name: "&c&lCancel"
+      slot: 13
+```
+
+Same for `amountSelectionGUIBulkSell` (replace `%buy%`/`%sell%` with `%dynashop_current_buy%`/`%dynashop_current_sell%`).
+
+---
+
+# 5. **NEW**: Market dashboard in main menu
+
+Create a market overview in your main shop menu:
+
+```yaml
+shopMenuItems:
+  1:
+    item:
+      material: GRASS_BLOCK
+      quantity: 1
+      name: "&9&lBlocks Shop"
+      lore:
+        - "&7Click to open the blocks shop!"
+        - ""
+        - "&8📊 &7Market Overview:"
+        - "&8▫ &7Economic Health: &f%dynashop_current_economic_health%"
+        - "&8▫ &7Inflation: &e%dynashop_current_inflation_percent%"
+        - ""
+    shop: "blocks"
+    slot: 11
+  
+  market_info:
+    item:
+      material: GOLD_INGOT
+      quantity: 1
+      name: "&e&lMarket Status"
+      lore:
+        - "&7Real-time market information"
+        - ""
+        - "&8📈 &7Overall Trend: %dynashop_current_trend_color%"
+        - "&8💰 &7Inflation Rate: &e%dynashop_current_inflation_percent%"
+        - "&8🏪 &7Active Markets: &a&lOpen"
+        - ""
+        - "&8&o(Decorative item - no action)"
+    slot: 22
+```
+
+---
+
+# 6. **NEW**: Advanced configuration options
+
+## Trend indicators configuration
+
+In your DynaShop config.yml, you can customize trend display:
+
+```yaml
+placeholders:
+  trends:
+    rising_symbol: "↗"
+    falling_symbol: "↘"
+    stable_symbol: "→"
+    rising_color: "&a"
+    falling_color: "&c"
+    stable_color: "&7"
+  
+  market_status:
+    active: "&aActive"
+    stagnant: "&7Stagnant"
+    volatile: "&cVolatile"
+  
+  volatility:
+    low: "&aLow"
+    medium: "&eModerate"
+    high: "&cHigh"
+```
+
+## **NEW**: Smart placeholder hiding
+
+Configure which placeholders should be hidden when not applicable:
+
+```yaml
+placeholders:
+  hide_when_na:
+    - "dynashop_current_recipe_cost"
+    - "dynashop_current_ingredients_available"
+  
+  hide_when_negative:
+    - "dynashop_current_buyPrice"
+    - "dynashop_current_sellPrice"
+  
+  custom_na_values:
+    stock_for_non_stock_items: "&8N/A"
+    recipe_for_non_recipe_items: "&8No Recipe"
+```
+
+---
+
+# 7. Advanced: Show min/max prices with market context
+
+If you want to show min/max prices with market analysis:
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - "&7Buy Range: &a%dynashop_current_buyMinPrice% &8- &c%dynashop_current_buyMaxPrice%"
+    - "&7Sell Range: &a%dynashop_current_sellMinPrice% &8- &c%dynashop_current_sellMaxPrice%"
+    - "&7Support Level: &e%dynashop_current_support_level%"
+    - "&7Resistance Level: &e%dynashop_current_resistance_level%"
+```
+
+---
+
+# 8. **NEW**: Integration with web dashboard
+
+Display a link to the web market dashboard:
+
+```yaml
+shopItemLoreFormat:
+  item:
+    - "&8🌐 &7View detailed charts at:"
+    - "&8   &bhttp://yourserver.com:8080"
+    - "&8   &7(Market Analysis Dashboard)"
+```
+
+---
+
+# 9. Tips and best practices
+
+- **Performance**: Use fewer placeholders in high-traffic shops to improve performance
+- **User Experience**: Don't overwhelm players with too much information
+- **Market Focus**: Use trend and volatility placeholders for items where market timing matters
+- **Recipe Items**: Use recipe-specific placeholders only for crafted items
+- **Color Coding**: Use consistent colors across all shops for better readability
+- **Responsive Design**: Test your lore on different screen sizes and GUI scales
+
+## Recommended placeholder combinations:
+
+**For casual players:**
+- Basic prices + stock + simple trend indicator
+
+**For traders:**
+- Full market data + historical changes + volatility
+
+**For crafters:**
+- Recipe costs + ingredient availability + profit calculations
+
+**For investors:**
+- Long-term trends + economic indicators + risk assessment
+
+---
+
+**Result:**  
+Your GUIs will display comprehensive market information, helping players make informed trading decisions with real-time economic data!
+
+---
